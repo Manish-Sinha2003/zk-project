@@ -1,0 +1,33 @@
+<?page title="new page title" contentType="text/html;charset=UTF-8"?>
+<zk>
+<window title="new page title" border="normal" apply="com.bg.TestLocale">
+	
+	<window id="popup" height="300px" width="400px" title="Language Selection"
+		border="normal" closable="true" apply="com.bg.TestLocale"
+		style=" border-radius:12px; box-shadow:0 4px 10px ">
+
+		<vbox align="center" pack="center" spacing="15px"
+			style="margin:auto; padding:20px;">
+			<label value="Please select your language"
+				style="font-size:18px; font-weight:bold;" />
+
+			<hbox spacing="15px">
+				<button id="hindi" label="हिन्दी" width="100px"
+					style="border-radius:8px; border:none;" />
+				<button id="japanese" label="日本語" width="100px"
+					style=" border-radius:8px; border:none;" />
+			</hbox>
+		</vbox>
+		
+	</window>
+
+
+	<button id="b1">Click here</button>
+	<separator />
+
+	<label>${labels.b1 }</label>
+	<separator />
+
+	<label>${labels.help_label }</label>
+</window>
+</zk>

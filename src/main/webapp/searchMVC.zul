@@ -1,0 +1,54 @@
+<?page title="Book Search" contentType="text/html;charset=UTF-8"?>
+<zk>
+<window title="Book Search" border="normal" apply="com.info.SearchController" width="100%" height="100%" style="padding:20px;">
+
+    <hbox spacing="10px" style="margin-bottom:0px; margin:auto;">
+        <textbox id="tSearchBox" placeholder="Enter author or genre..." width="250px"/>
+        <button id="bSearch" label="Search"/>
+        <button id="bSearchAll" label="Fatch All"/>
+    </hbox>
+
+ 
+    <hbox spacing="50px" width="100%" height="100%" >
+        <vbox width="20%"  vflex="1" spacing="10px" >
+        	<textbox id="authorName" placeholder="enter author name"></textbox>
+        	<textbox id="genre" placeholder="genre"></textbox>
+        	<textbox id="price" placeholder="price"></textbox>
+        	<button id="insertDataButton">Save</button>
+        </vbox>
+     
+        <vbox width="100%" align="center" pack="start" vflex="2">
+            <listbox id="itemList" width="100%" height="400px" emptyMessage="No books available">
+                <listhead>
+                    <listheader label="Author" sort="auto(Author)"/>
+                    <listheader label="Genre"/>
+                    <listheader label="Price" sort="auto(Price)"/>
+                  
+                </listhead>
+                <template name="model">
+                    <listitem >
+                        <listcell label="${each.author}"/>
+                        <listcell label="${each.genre}"/>
+                        <listcell label="${each.price}"/>
+                       
+                    </listitem>
+                </template>
+            </listbox>
+        </vbox>
+
+
+        <vbox width="40%"  spacing="10px" vflex="3	" align="center" pack="start" style="solid #eee; padding-left:15px;">
+            <image id="l4" width="200px" height="200px"
+                   style="border-radius:15px; border:2px solid #ccc; box-shadow:0 0 10px rgba(0,0,0,0.2); object-fit:cover;"/>
+            
+            <vbox width="80%" align="center" spacing="5px" style="margin-top:10px;">
+                <label id="l1" style="font-weight:bold; font-size:16px;"/>
+                <label id="l2" style="font-size:14px; color:#555;"/>
+                <label id="l3" style="font-size:14px; color:#777;"/>
+            </vbox>
+        </vbox>
+        
+    </hbox>
+
+</window>
+</zk>

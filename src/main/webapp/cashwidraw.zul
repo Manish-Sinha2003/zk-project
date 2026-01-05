@@ -1,0 +1,9 @@
+<?page title="new page title" contentType="text/html;charset=UTF-8"?>
+
+<window apply="com.bg.MacroExampComposer">
+
+	<vbox width="100%" align="center" pack="center" >
+		<header id="np" style="margin-top:20px;"/>
+	</vbox>
+
+</window>

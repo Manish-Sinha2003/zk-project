@@ -1,0 +1,59 @@
+<?page title="new page title" contentType="text/html;charset=UTF-8"?>
+<zk>
+
+<vlayout>
+	<hlayout>
+		<vbox pack="centre" align="centre">
+<!-- 	<window title="Registration Form" border="normal" width="100%" height="100%" position="center" style="padding: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center;"> -->
+    	<window>
+	    <label value="First Name:" style="margin-top: 10px;"></label><space/>
+	    <textbox id="rFirstName" style="margin-bottom: 10px; width: 80%;"></textbox>
+	    <separator/>
+	
+	    <label value="Last Name:" style="margin-top: 10px;"></label><space/>
+	    <textbox id="rLastname" style="margin-bottom: 10px; width: 80%;"></textbox>
+	    <separator/>
+	
+	    <label value="Contact No.:" style="margin-top: 10px;"></label><space/>
+	    <intbox id="rContact" style="margin-bottom: 10px; width: 80%;"/>
+	    <separator/>
+	
+	    <label value="Email:" style="margin-top: 10px;"></label><space/>
+	    <textbox id="rMail" type="email" style="margin-bottom: 10px; width: 80%;"></textbox>
+	    <separator/>
+	
+	    <label value="Address:" style="margin-top: 10px;"></label><space/>
+	    <textbox id="rAdd" style="margin-bottom: 10px; width: 80%;"></textbox>
+	    <separator/>
+	
+	    <label value="Gender" style="margin-top: 10px; margin-bottom: 5px;"/><space/>
+	    <radiogroup style="margin-bottom: 10px;">
+	        <radio label="Male"/>
+	        <radio label="Female"/> 
+	    </radiogroup>
+	    
+	    <separator/>
+	    
+	    <label value="City"/><space/>
+	    <combobox>
+	    	<comboitem label="New Delhi"/>
+	    	<comboitem label="Bihar"/>
+	    	<comboitem label="Uttar Prdesh"/>
+	    	<comboitem label="Jharkhand"/>
+	    	<comboitem label="Maharastra"/>
+	    	<comboitem label="Punjab"/>
+	    	<comboitem label="Madhya Pradesh"/> 
+	    	<comboitem label="Goa"/>
+	    	<comboitem label="Hariyana"/> 	
+	    </combobox>
+	     <separator/>
+	     
+	     
+	    <label value="DOB: "/>
+	    <datebox />
+	    <button label="Register" style="margin-top: 10px; width: 50%;"/>
+	</window>
+	</vbox>
+	</hlayout>
+</vlayout>
+</zk>

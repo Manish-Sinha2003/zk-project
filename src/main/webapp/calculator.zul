@@ -1,0 +1,206 @@
+<?page title="Calculator" contentType="text/html;charset=UTF-8"?>
+<zk>
+    <vbox width="100%" height="100%" align="center" pack="center" style="background-color: #1e1e1e;">
+        <window title="Calculator" border="normal" width="400px" height="570px" position="center"
+                style="background-color: #2d2d2d; color: white; text-align: center; font-size: 16px; border-radius: 12px; padding: 15px; box-shadow: 0px 0px 10px rgba(0,0,0,0.5);">
+
+            <style>
+                #display {
+                    background-color: #fff;
+                    color: #000;
+                    width: 90%;
+                    height: 55px;
+                    font-size: 26px;
+                    text-align: right;
+                    padding: 8px;
+                    margin: 10px auto 15px auto;
+                    border-radius: 8px;
+                    border: none;
+                }
+
+                .calcButton {
+                    background-color: #444;
+                    color: white;
+                    font-size: 20px;
+                    font-weight: bold;
+                    border: none;
+                    border-radius: 10px;
+                    transition: 0.2s;
+                }
+
+                .calcButton:hover {
+                    background-color: #ddd;
+                    color: black;
+                    cursor: pointer;
+                }
+
+                .operator {
+                    background-color: #f39c12;
+                }
+
+                .operator:hover {
+                    background-color: #f1c40f;
+                    color: black;
+                }
+
+                .equal {
+                    background-color: #27ae60;
+                    font-weight: bold;
+                }
+
+                .equal:hover {
+                    background-color: #2ecc71;
+                    color: black;
+                }
+
+                .clear {
+                    background-color: #e74c3c;
+                }
+
+                .clear:hover {
+                    background-color: #ff6b6b;
+                    color: black;
+                }
+            </style>
+            
+            <!-- Display -->
+            <label id="display" />
+
+            <!-- Buttons -->
+            <grid width="100%">
+                <rows>
+                    <row>
+                        <button label="AC" width="65px" height="65px" sclass="calcButton clear" onClick="clear()"/>
+                        <button label="(" width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label=")" width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label="/" width="65px" height="65px" sclass="calcButton operator" onClick="store(self)"/>
+                    </row>
+                    <row>
+                        <button label="7" width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label="8" width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label="9" width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label="*" width="65px" height="65px" sclass="calcButton operator" onClick="store(self)"/>
+                    </row>
+                    <row>
+                        <button label="4" width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label="5" width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label="6" width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label="-" width="65px" height="65px" sclass="calcButton operator" onClick="store(self)"/>
+                    </row>
+                    <row>
+                        <button label="1" width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label="2" width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label="3" width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label="+" width="65px" height="65px" sclass="calcButton operator" onClick="store(self)"/>
+                    </row>
+                    <row>
+                        <button label="0" width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label="." width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label="DEL" width="65px" height="65px" sclass="calcButton" onClick="store(self)"/>
+                        <button label="=" width="65px" height="65px" sclass="calcButton equal" onClick="calculate()"/>
+                    </row>
+                </rows>
+            </grid>
+            
+            <zscript>
+            	<![CDATA[
+						 double total=0.00;
+            	         display.setValue("0");
+            	         String store="";
+            	         
+            	         void clear(){
+            	        	 display.setValue("0");
+            	        	 store="";
+            	         }
+            	         
+            	         void store(Button b){
+            	        	 if(b.getLabel().equals("DEL")){
+            	        		 if(store.length()>1){
+            	        		 display.setValue( store.substring(0,store.length()-1));
+            	        		 }else {
+            	        			 display.setValue("0");
+            	        			 store="";
+            	        		 }
+            	        	 }else{
+            	        	 store+=b.getLabel();
+            	        	 
+            	        	 display.setValue(" "+store);
+            	        	 }
+            	         }
+						 
+            	         void calculate() {
+            	        	    try {
+            	        	        java.util.Stack values = new java.util.Stack();
+            	        	        java.util.Stack ops = new java.util.Stack();
+
+            	        	        for(int i=0; i<store.length(); i++){
+            	        	            char c = store.charAt(i);
+
+            	        	            if(c == ' ') continue;
+
+            	        	            if(Character.isDigit(c) || c=='.'){
+            	        	                StringBuilder sb = new StringBuilder();
+            	        	                while(i<store.length() && (Character.isDigit(store.charAt(i)) || store.charAt(i)=='.')){
+            	        	                    sb.append(store.charAt(i++));
+            	        	                }
+            	        	                i--;
+            	        	                values.push(Double.valueOf(sb.toString()));
+            	        	            }
+            	        	            else if(c=='('){
+            	        	                ops.push(Character.valueOf(c));
+            	        	            }
+            	        	            else if(c==')'){
+            	        	                while(((Character)ops.peek()).charValue() != '('){
+            	        	                    values.push(applyOp(((Character)ops.pop()).charValue(),
+            	        	                                        ((Double)values.pop()).doubleValue(),
+            	        	                                        ((Double)values.pop()).doubleValue()));
+            	        	                }
+            	        	                ops.pop();
+            	        	            }
+            	        	            else if(c=='+' || c=='-' || c=='*' || c=='/'){
+            	        	                while(!ops.empty() && precedence(((Character)ops.peek()).charValue()) >= precedence(c)){
+            	        	                    values.push(applyOp(((Character)ops.pop()).charValue(),
+            	        	                                        ((Double)values.pop()).doubleValue(),
+            	        	                                        ((Double)values.pop()).doubleValue()));
+            	        	                }
+            	        	                ops.push(Character.valueOf(c));
+            	        	            }
+            	        	        }
+
+            	        	        while(!ops.empty()){
+            	        	            values.push(applyOp(((Character)ops.pop()).charValue(),
+            	        	                                ((Double)values.pop()).doubleValue(),
+            	        	                                ((Double)values.pop()).doubleValue()));
+            	        	        }
+
+            	        	        double result = ((Double)values.pop()).doubleValue();
+            	        	        display.setValue(String.valueOf(result));
+            	        	        store = String.valueOf(result);
+            	        	    } catch(Exception e){
+            	        	        display.setValue("Error");
+            	        	        store = "";
+            	        	    }
+            	        	}
+
+            	        	double applyOp(char op, double b, double a){
+            	        	    switch(op){
+            	        	        case '+': return a + b;
+            	        	        case '-': return a - b;
+            	        	        case '*': return a * b;
+            	        	        case '/': return a / b;
+            	        	    }
+            	        	    return 0;
+            	        	}
+
+            	        	int precedence(char op){
+            	        	    if(op=='+' || op=='-') return 1;
+            	        	    if(op=='*' || op=='/') return 2;
+            	        	    return 0;
+            	        	}
+
+            	]]>
+            </zscript>
+
+        </window>
+    </vbox>
+</zk>

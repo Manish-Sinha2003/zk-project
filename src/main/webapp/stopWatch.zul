@@ -1,0 +1,16 @@
+<?page title="Live Timer" contentType="text/html;charset=UTF-8"?>
+<zk>
+	
+		<window title="Live Timer" border="normal" width="300px" height="150px"
+            style="text-align:center;  border-radius:10px; padding:20px;">
+        	<vbox align="center" pack="center">
+		        <label id="now" value="Loading time..." 
+		               style="font-size:24px; font-weight:bold; color:#333;" />
+		        
+		        <timer id="timer" delay="1000" repeats="true"
+		               onTimer="now.setValue(new Date().toString())" />
+         	</vbox>
+        
+    </window>
+    
+</zk>

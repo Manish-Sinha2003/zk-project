@@ -1,0 +1,6 @@
+<window title="Send Email Demo" border="normal" width="300px"
+        apply="your.package.SendMailComposer">
+
+    <button label="Send Email" onClick="sendEmail()" />
+
+</window>

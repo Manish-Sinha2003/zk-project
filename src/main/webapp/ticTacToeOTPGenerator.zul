@@ -1,0 +1,14 @@
+<?page title="OTP Verification" contentType="text/html;charset=UTF-8"?>
+<zk>
+	
+
+	<window title="OTP Verification" border="normal" width="300px" height="200px" style="padding:10px;" apply="com.otp.OTPComposer">
+		<vlayout spacing="10px">
+			<textbox id="enterOTP" placeholder="Enter the OTP"/>
+			<hbox spacing="10px">
+				<button id="otpButton" label="Generate OTP"/>
+				<button id="submitButton" label="Submit" />
+			</hbox>
+		</vlayout>
+	</window>
+</zk>

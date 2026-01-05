@@ -1,0 +1,11 @@
+
+		<vbox>
+		<label>UserName: </label><textbox id="tusername"></textbox>
+		<label>Password: </label><textbox id="tpassword"></textbox>
+		<hbox>
+			<button id="b1" label="login"/>
+			<button id="b2" label="reset"/>
+		
+		</hbox>
+	</vbox>
+

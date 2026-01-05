@@ -1,0 +1,63 @@
+<?page title="Tic Tac Toe" contentType="text/html;charset=UTF-8"?>
+<zk>
+    <vbox width="100%" height="100%" align="center" pack="center" style="background-color: black;">
+        <window title="Tic Tac Toe" border="normal" width="500px" height="600px" position="center"
+                style="background-color: dimgray; color: white; text-align: center; font-size: 24px;" 
+                apply="aaa.tictactoe.TicTacToeComposer">
+
+            <style>
+                .ticButton {
+                    background-color: gray;
+                    color: white;
+                    font-size: 48px;
+                    font-weight: bold;
+                    border: 2px solid black;
+                    transition: 0.3s;
+                }
+                .ticButton:hover {
+                    background-color: white;
+                    color: black;
+                    cursor: pointer;
+                }
+                .resetButton {
+                    background-color: black;
+                    color: white;
+                    font-size: 20px;
+                    border: 2px solid white;
+                    padding: 10px;
+                    margin-top: 20px; /* add space from buttons */
+                    transition: 0.3s;
+                }
+                .resetButton:hover {
+                    background-color: white;
+                    color: black;
+                    cursor: pointer;
+                }
+            </style>
+
+       
+            <grid width="100%" height="auto" style="background-color: dimgray;">
+                <rows>
+                    <row>
+                        <button id="b00" width="100px" height="100px" sclass="ticButton"/>
+                        <button id="b01" width="100px" height="100px" sclass="ticButton"/>
+                        <button id="b02" width="100px" height="100px" sclass="ticButton"/>
+                    </row>
+                    <row>
+                        <button id="b10" width="100px" height="100px" sclass="ticButton"/>
+                        <button id="b11" width="100px" height="100px" sclass="ticButton"/>
+                        <button id="b12" width="100px" height="100px" sclass="ticButton"/>
+                    </row>
+                    <row>
+                        <button id="b20" width="100px" height="100px" sclass="ticButton"/>
+                        <button id="b21" width="100px" height="100px" sclass="ticButton"/>
+                        <button id="b22" width="100px" height="100px" sclass="ticButton"/>
+                    </row>
+                </rows>
+            </grid>
+
+            
+            <button id="reset" label="Reset" width="150px" height="50px" sclass="resetButton"/>
+        </window>
+    </vbox>
+</zk>

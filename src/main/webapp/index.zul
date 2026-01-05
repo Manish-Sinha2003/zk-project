@@ -1,0 +1,15 @@
+<?page title="my app"?>
+<zk>
+	<zscript>
+		<![CDATA[
+	void login() {
+		Executions.sendRedirect("login.zul");
+	}
+	]]>
+	</zscript>
+	<window  border="normal" width="400px" height="400px" >
+		<label value="Welcome to the areana"></label>
+		<button label="login" onClick="login()"></button>
+	  </window>
+</zk>
+

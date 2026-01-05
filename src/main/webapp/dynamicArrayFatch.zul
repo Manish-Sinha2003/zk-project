@@ -1,0 +1,58 @@
+<?page title="new page title" contentType="text/html;charset=UTF-8"?>
+<zk>
+<window title="new page title" border="normal" width="600px">
+	<zscript>
+		<![CDATA[
+		         String[][] fruits= new String[][]{
+		        	 {"Apple","Mango","Banana"},
+		        	 {"PineApple","Orange","Banana"},
+		        	 {"Apple","Mango","Banana"}
+		         };
+		         ListModelArray lma=new ListModelArray(fruits);
+		]]>
+	</zscript>
+	
+	<hbox>
+		<!-- Static ListBock -->
+		<!-- <listbox id="bookListStore" emptyMessage="No bppk found in the result" multiple="true">
+			<listhead>
+				<listheader label="Item"/>
+			</listhead>
+			<listitem><listcell>apple</listcell></listitem>
+			<listitem><listcell>pineapple</listcell></listitem>
+			<listitem><listcell>orange</listcell></listitem>
+		</listbox> -->
+		
+		<!-- Dynamic Listbox -->
+		<listbox id="lb1">
+			<listhead>
+				<listheader label="Item"/>
+			</listhead>
+			<template name="model">
+				<listitem>
+					<listcell>${each[0]}</listcell>
+					<listcell>${each[1]}</listcell>
+					<listcell>${each[2]}</listcell>
+				</listitem>
+				
+			</template>
+		</listbox>
+	</hbox>
+</window>
+
+<window>
+	<listbox apply="aaa.tictactoe.ListBoxController">
+		<listhead>
+		<listheader label="Item2"/>
+		</listhead>
+	</listbox>
+</window>
+
+<window>
+	<grid apply="aaa.tictactoe.ListBoxController">
+		<rows label="rowItem">
+			
+		</rows>
+	</grid>
+</window>
+</zk>

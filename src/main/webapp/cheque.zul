@@ -1,0 +1,137 @@
+<?page title="Cheque Verification" contentType="text/html;charset=UTF-8"?>
+<zk>
+
+	<borderlayout width="100%" height="100%">
+
+		<north >
+			<div
+				style="display:flex; align-items:center; padding:5px; gap:140px;"
+				height="60px">
+				<label value="Total Pending Cheques for verification:" />
+				<combobox />
+				<button label="Get Cheques" style="margin-left:auto;" />
+			</div>
+		</north>
+	
+		<center>
+			<vlayout width="100%" height="100%" spacing="10px" style="padding:10px; overflow-y:scroll; overflow-x:scroll;">
+
+		
+				<vbox width="100%" height="100%" spacing="10px" align="center" pack="center"
+					style="border:1px solid black; padding:10px; align-items:centre;">
+
+					<hlayout width="100%" spacing="10px" >
+						<hbox spacing="10px">
+							<button iconSclass="z-icon-refresh" width="80px"/>
+							<button iconSclass="z-icon-search" width="80px"/>
+							<button iconSclass="z-icon-search-plus" width="80px"/>
+							<button iconSclass="z-icon-file" width="80px"/>
+						</hbox>
+
+						<radiogroup orient="horizontal" style="margin-left:auto;">
+							<radio label="Front"/>
+							<radio label="Back"/>
+							<radio label="Greyscale"/>
+							<radio label="UV"/>
+						</radiogroup>
+					</hlayout>
+
+					<div height="300px" width="70%" style="overflow-y:scroll; border: 1px solid black;">
+						<image
+							src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Sample_cheque.jpeg"
+							width="100%" height="280px" style="object-fit:contain; padding-top:10px;" />
+					</div>
+					
+					<hbox>
+						<hbox height="160px" width="500px" style="border:1px solid black;">
+							<vbox>
+								<button iconSclass="z-icon-refresh"
+									width="80px" />
+								<button iconSclass="z-icon-search"
+									width="80px" />
+								<button iconSclass="z-icon-search-plus"
+									width="80px" />
+								<button iconSclass="z-icon-file"
+									width="80px" />
+							</vbox>
+							
+							
+								<hbox>
+									<checkbox label="No. of Signatures "/>
+									<checkbox label="Required"/>
+								</hbox>
+								
+							
+						</hbox>
+							<vbox>
+								<button iconSclass="z-icon-refresh"
+									width="80px" />
+								<button iconSclass="z-icon-search"
+									width="80px" />
+								<button iconSclass="z-icon-search-plus"
+									width="80px" />
+								<button iconSclass="z-icon-file"
+									width="80px" />
+							</vbox>
+							
+							<div height="160px" width="300px" style="border:1px solid black;">
+								<label  />
+							</div>
+						<hbox>
+							
+						</hbox>
+					</hbox>
+
+				</vbox>
+				
+				<div width="100%" height="80px" style="border:1px solid black; background:#78866B; justify-content:center; display:flex;">
+					<hbox align="bottom" spacing="10px" style="padding-bottom:8px;" >
+						<label value="MICR Details"/>
+						<vbox>
+							<label value="Cheque#"/>
+							<textbox width="100px"></textbox>
+						</vbox>
+						<vbox>
+							<label value="BRSTN"/>
+							<textbox width="90px"></textbox>
+						</vbox>
+						<vbox>
+							<label value="Account#"/>
+							<textbox width="100px"></textbox>
+						</vbox>
+						<vbox>
+							<label value="TC"/>
+							<textbox width="60px"></textbox>
+						</vbox>
+						<vbox>
+							<label value="Amount"/>
+							<textbox width="80px"></textbox>
+						</vbox>
+						
+					</hbox>
+				</div>
+				
+				<div width="60%" style="border:1px solid black; gap:0px;" >
+					<grid>
+						<column>
+							<label value="Check The Details"/>
+						</column>
+					</grid>
+					
+				</div>
+			</vlayout>
+		</center>
+
+	
+		<east size="25%" collapsible="true" splittable="true" style="border-left:1px solid #aaa; padding:10px;">
+			<vbox width="100%" spacing="10px">
+				<label value="Additional Info / Controls"/>
+				<button label="Approve"/>
+				<button label="Reject"/>
+				<button label="Hold"/>
+			</vbox>
+		</east>
+
+	</borderlayout>
+
+</zk>

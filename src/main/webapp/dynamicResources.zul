@@ -1,0 +1,8 @@
+<?page title="new page title" contentType="text/html;charset=UTF-8"?>
+<zk>
+<window title="new page title" border="normal" apply="com.info.MyComposer">
+	<textbox id="tName"/><button id="Upload" label="Upload" upload="true" />
+    <vlayout height="100%" width="100%" style="object-fit: fill;}" id="pics" />
+    
+</window>
+</zk>

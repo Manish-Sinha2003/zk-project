@@ -1,0 +1,24 @@
+<?page title="Bank Accounts" contentType="text/html;charset=UTF-8"?>
+<!-- <?init class="aaa.tictactoe.MyInitilizer"?> -->
+<zk>
+
+	<window title="Bank Accounts" border="normal"
+		apply="aaa.tictactoe.ListBoxComposer">
+
+
+		<listbox id="listbox" emptyMessage="No Account found" rows="7"
+			itemRenderer="aaa.tictactoe.RandererExample">
+			<listhead>
+				<listheader label="Id" />
+				<listheader label="Name" />
+				<listheader label="Type" />
+				<listheader label="Balance" />
+				<listheader label="Action" />
+				<listheader label="Upload" />
+				<listheader label="Pic" />
+			</listhead>
+		</listbox>
+		<button id="listButton" label="FatchData" />
+		<button id="change" label="URLchange" />
+	</window>
+</zk>

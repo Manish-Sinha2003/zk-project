@@ -1,0 +1,8 @@
+<?page title="new page title" contentType="text/html;charset=UTF-8"?>
+<?component name="mylogin" macroURI="WEB-INF/macros/login.zul"?>
+<zk>
+	<window title="new page title" border="normal"
+		apply="com.bg.MacroExampComposer">
+		<mylogin id="ls" />
+	</window>
+</zk>

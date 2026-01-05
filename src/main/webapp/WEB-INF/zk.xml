@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+	Created by ZK Studio
+-->
+
+<zk>
+	<device-config>
+		<device-type>ajax</device-type>
+		<timeout-uri>/timeout.zul</timeout-uri><!-- An empty URL can cause the browser to reload the same URL -->
+	</device-config>
+	
+	<richlet>
+	    <richlet-name>Test</richlet-name><!-- your preferred name -->
+	    <richlet-class>com.bg.TestRichlet</richlet-class><!-- your class name, of course -->
+	</richlet>
+	
+	<!-- <richlet>
+	    <richlet-name>Test</richlet-name>your preferred name
+	    <richlet-class>com.bg.TestRichlet1</richlet-class>your class name, of course
+	</richlet> -->
+	
+	<richlet>
+	    <richlet-name>TestImplement</richlet-name><!-- your preferred name -->
+	    <richlet-class>com.bg.TestRichlet2</richlet-class><!-- your class name, of course -->
+	</richlet>
+	
+	
+	<richlet-mapping>
+	    <richlet-name>Test</richlet-name>
+	    <url-pattern>/test</url-pattern>
+	</richlet-mapping>
+	
+	<!-- <richlet-mapping>
+	    <richlet-name>Test</richlet-name>
+	    <url-pattern>/test1</url-pattern>
+	</richlet-mapping> -->
+	
+	<richlet-mapping>
+	    <richlet-name>TestImplement</richlet-name>
+	    <url-pattern>/test2</url-pattern>
+	</richlet-mapping>
+	
+	<language-config>
+		<addon-uri>/WEB-INF/lang-addon.xml</addon-uri>
+	</language-config>
+	
+		<!-- zk.xml -->
+	<library-property>
+	    <name>org.zkoss.theme.preferred</name>
+	    <value>sapphire</value> <!-- or silvertail, atlantic, deepsea, gardensalad etc. -->
+	</library-property>
+	
+	<library-property>
+	    <name>org.zkoss.theme.preferred</name>
+	    <value>silvertail</value> <!-- or silvertail, atlantic, deepsea, gardensalad etc. -->
+	</library-property>
+	
+		<library-property>
+	    <name>org.zkoss.theme.preferred</name>
+	    <value>breeze</value> <!-- or silvertail, atlantic, deepsea, gardensalad etc. -->
+	</library-property>
+	
+	
+	
+</zk>

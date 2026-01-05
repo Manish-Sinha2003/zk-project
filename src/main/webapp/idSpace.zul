@@ -1,0 +1,15 @@
+<?page title="new page title" contentType="text/html;charset=UTF-8"?>
+<zk>
+<window id="w1" title="new page title" border="normal" apply="com.info.ZkIdSpaceExampleComposer" width="400px" height="400px">
+	<button id="b1" label="Click Me"/>
+	<button id="b2" label="Click Me"/>
+	<button id="b3" label="Click Me"/>
+	<button id="b4" label="Click Me"/>
+	<window id="w2" title="Inner Window" border="normal">
+        <button id="b1" label="Click Me"/>
+		<button id="b2" label="Click Me"/>
+		<button id="b3" label="Click Me"/>
+		<button id="b4" label="Click Me"/>
+    </window>
+</window>
+</zk>
